@@ -1,0 +1,131 @@
+﻿@model IEnumerable<GreedIslandCards.Models.Card>
+
+@{
+    ViewData["Title"] = "Greed Island Card Collection";
+}
+
+<div class="container-fluid greed-island-bg">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="text-center greed-title">🎴 Greed Island Card Collection 🎴</h1>
+            <p class="text-center">
+                <a asp-action="Create" class="btn btn-success btn-lg">
+                    <i class="fas fa-plus"></i> Add New Card
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <div class="row">
+        @* TODO: Display cards in a grid layout *@
+        @* TODO: Add card styling to look like actual Greed Island cards *@
+        @* TODO: Include character images *@
+        @* TODO: Show rarity and card type *@
+        @foreach (var item in Model)
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card greed-card h-100">
+                    @if (!string.IsNullOrEmpty(item.CharacterImageUrl))
+                    {
+                        <img src="@item.CharacterImageUrl" class="card-img-top greed-card-image" alt="@item.Name">
+                    }
+                    else
+                    {
+                        <div class="card-img-top greed-placeholder-image d-flex align-items-center justify-content-center">
+                            <i class="fas fa-image fa-3x text-muted"></i>
+                        </div>
+                    }
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title greed-card-name">@Html.DisplayFor(modelItem => item.Name)</h5>
+                        <p class="card-text">
+                            <span class="badge greed-rarity-@item.Rarity?.Replace("-", "").ToLower()">@Html.DisplayFor(modelItem => item.Rarity)</span>
+                            @if (!string.IsNullOrEmpty(item.CardType))
+                            {
+                                <span class="badge badge-secondary">@Html.DisplayFor(modelItem => item.CardType)</span>
+                            }
+                        </p>
+                        <p class="card-text flex-grow-1">@Html.DisplayFor(modelItem => item.Description)</p>
+                        <div class="mt-auto">
+                            <div class="btn-group w-100" role="group">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Details</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                    @if (item.CardNumber.HasValue)
+                    {
+                        <div class="greed-card-number">@item.CardNumber</div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@* TODO: Add custom CSS for Greed Island theme *@
+<style>
+    .greed-island-bg {
+        background: linear-gradient(135deg, #2c5530 0%, #1a3a1e 100%);
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+
+    .greed-title {
+        color: #ffd700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        font-family: 'Arial Black', Arial, sans-serif;
+        margin-bottom: 30px;
+    }
+
+    .greed-card {
+        background: linear-gradient(145deg, #f8f9fa 0%, #e9ecef 100%);
+        border: 3px solid #ffd700;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+    }
+
+    .greed-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 12px 24px rgba(255,215,0,0.4);
+    }
+
+    .greed-card-image {
+        height: 200px;
+        object-fit: cover;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .greed-placeholder-image {
+        height: 200px;
+        background: linear-gradient(45deg, #e9ecef 0%, #dee2e6 100%);
+        border-radius: 12px 12px 0 0;
+    }
+
+    .greed-card-name {
+        color: #2c5530;
+        font-weight: bold;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .greed-card-number {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(255,215,0,0.9);
+        color: #2c5530;
+        font-weight: bold;
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-size: 0.8rem;
+    }
+
+    .greed-rarity-d30 { background-color: #28a745 !important; }
+    .greed-rarity-c20 { background-color: #17a2b8 !important; }
+    .greed-rarity-b15 { background-color: #6f42c1 !important; }
+    .greed-rarity-a10 { background-color: #fd7e14 !important; }
+    .greed-rarity-s5 { background-color: #dc3545 !important; }
+    .greed-rarity-ss3 { background-color: #e83e8c !important; }
+</style>

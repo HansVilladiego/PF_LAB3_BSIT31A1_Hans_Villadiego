@@ -1,0 +1,166 @@
+﻿@model GreedIslandCards.Models.Card
+
+@{
+    ViewData["Title"] = "Create New Greed Island Card";
+}
+
+<div class="container greed-create-bg">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card greed-form-card">
+                <div class="card-header greed-form-header">
+                    <h2 class="mb-0 text-center">🎴 Create New Greed Island Card 🎴</h2>
+                </div>
+                <div class="card-body">
+                    @* TODO: Create form for adding new cards *@
+                    @* TODO: Include all necessary fields (Name, Rarity, Image URL, etc.) *@
+                    @* TODO: Add client-side validation *@
+                    @* TODO: Style form to match Greed Island theme *@
+
+                    <form asp-action="Create" class="greed-form">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Name" class="form-label greed-label">Card Name</label>
+                            <input asp-for="Name" class="form-control greed-input" placeholder="Enter card name (e.g., Accompany, Magnetic Force)" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Rarity" class="form-label greed-label">Rarity</label>
+                            <select asp-for="Rarity" class="form-select greed-input">
+                                <option value="">Select Rarity</option>
+                                <option value="D-30">D-30 (Common)</option>
+                                <option value="C-20">C-20 (Uncommon)</option>
+                                <option value="B-15">B-15 (Rare)</option>
+                                <option value="A-10">A-10 (Very Rare)</option>
+                                <option value="S-5">S-5 (Super Rare)</option>
+                                <option value="SS-3">SS-3 (Ultra Rare)</option>
+                            </select>
+                            <span asp-validation-for="Rarity" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="CardType" class="form-label greed-label">Card Type</label>
+                            <select asp-for="CardType" class="form-select greed-input">
+                                <option value="">Select Card Type</option>
+                                <option value="Spell">Spell Card</option>
+                                <option value="Item">Item Card</option>
+                                <option value="Monster">Monster Card</option>
+                                <option value="Special">Special Card</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="CardNumber" class="form-label greed-label">Card Number</label>
+                            <input asp-for="CardNumber" class="form-control greed-input" type="number" min="1" max="99" placeholder="1-99" />
+                            <span asp-validation-for="CardNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="CharacterImageUrl" class="form-label greed-label">Character Image URL</label>
+                            <input asp-for="CharacterImageUrl" class="form-control greed-input" placeholder="https://example.com/image.jpg" />
+                            <span asp-validation-for="CharacterImageUrl" class="text-danger"></span>
+                            <small class="form-text text-muted">Enter a URL for the card's character image</small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Description" class="form-label greed-label">Description</label>
+                            <textarea asp-for="Description" class="form-control greed-input" rows="3" placeholder="Enter card description and abilities..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group text-center">
+                            <input type="submit" value="Create Card" class="btn greed-btn-primary btn-lg me-3" />
+                            <a asp-action="Index" class="btn greed-btn-secondary btn-lg">Back to Collection</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    @* TODO: Add custom JavaScript for form enhancements *@
+    <script>
+        // Preview image when URL is entered
+        document.getElementById('CharacterImageUrl').addEventListener('input', function() {
+            // TODO: Add image preview functionality
+            console.log('Image URL changed:', this.value);
+        });
+    </script>
+}
+
+<style>
+    .greed-create-bg {
+        background: linear-gradient(135deg, #2c5530 0%, #1a3a1e 100%);
+        min-height: 100vh;
+        padding: 40px 0;
+    }
+
+    .greed-form-card {
+        background: rgba(248, 249, 250, 0.95);
+        border: 3px solid #ffd700;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .greed-form-header {
+        background: linear-gradient(45deg, #ffd700, #ffed4e);
+        color: #2c5530;
+        border-radius: 17px 17px 0 0;
+        font-weight: bold;
+    }
+
+    .greed-label {
+        color: #2c5530;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .greed-input {
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .greed-input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+        }
+
+    .greed-btn-primary {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        border: none;
+        border-radius: 25px;
+        color: white;
+        font-weight: bold;
+        padding: 12px 30px;
+        transition: all 0.3s ease;
+    }
+
+        .greed-btn-primary:hover {
+            background: linear-gradient(45deg, #218838, #1ba085);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+    .greed-btn-secondary {
+        background: linear-gradient(45deg, #6c757d, #5a6268);
+        border: none;
+        border-radius: 25px;
+        color: white;
+        font-weight: bold;
+        padding: 12px 30px;
+        transition: all 0.3s ease;
+    }
+
+        .greed-btn-secondary:hover {
+            background: linear-gradient(45deg, #5a6268, #495057);
+            transform: translateY(-2px);
+        }
+</style>

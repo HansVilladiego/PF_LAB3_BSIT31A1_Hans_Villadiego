@@ -1,0 +1,251 @@
+﻿@model GreedIslandCards.Models.Card
+
+@{
+    ViewData["Title"] = "Delete Card - " + Model.Name;
+}
+
+<div class="container greed-delete-bg">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card greed-delete-card">
+                <div class="card-header greed-delete-header">
+                    <h2 class="mb-0 text-center">⚠️ Delete Greed Island Card ⚠️</h2>
+                </div>
+                <div class="card-body">
+                    @* TODO: Display card information before deletion *@
+                    @* TODO: Add confirmation message *@
+                    @* TODO: Style warning appropriately *@
+                    @* TODO: Show card preview *@
+
+                    <div class="alert alert-danger greed-warning" role="alert">
+                        <h4 class="alert-heading">
+                            <i class="fas fa-exclamation-triangle"></i> Warning!
+                        </h4>
+                        <p>Are you sure you want to delete this card? This action cannot be undone!</p>
+                        <hr>
+                        <p class="mb-0">The card "<strong>@Model.Name</strong>" will be permanently removed from your collection.</p>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            @if (!string.IsNullOrEmpty(Model.CharacterImageUrl))
+                            {
+                                <img src="@Model.CharacterImageUrl" class="greed-delete-image" alt="@Model.Name">
+                            }
+                            else
+                            {
+                                <div class="greed-delete-placeholder d-flex align-items-center justify-content-center">
+                                    <i class="fas fa-image fa-3x text-muted"></i>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="greed-card-info">
+                                <h3 class="greed-info-title">Card Information</h3>
+
+                                <div class="greed-info-row">
+                                    <span class="greed-info-label">Name:</span>
+                                    <span class="greed-info-value">@Html.DisplayFor(model => model.Name)</span>
+                                </div>
+
+                                <div class="greed-info-row">
+                                    <span class="greed-info-label">Rarity:</span>
+                                    <span class="badge greed-rarity-@Model.Rarity?.Replace("-", "").ToLower() greed-info-badge">
+                                        @Html.DisplayFor(model => model.Rarity)
+                                    </span>
+                                </div>
+
+                                @if (!string.IsNullOrEmpty(Model.CardType))
+                                {
+                                    <div class="greed-info-row">
+                                        <span class="greed-info-label">Type:</span>
+                                        <span class="greed-info-value">@Html.DisplayFor(model => model.CardType)</span>
+                                    </div>
+                                }
+
+                                @if (Model.CardNumber.HasValue)
+                                {
+                                    <div class="greed-info-row">
+                                        <span class="greed-info-label">Number:</span>
+                                        <span class="greed-info-value">#@Model.CardNumber</span>
+                                    </div>
+                                }
+
+                                <div class="greed-info-row">
+                                    <span class="greed-info-label">Created:</span>
+                                    <span class="greed-info-value">@Html.DisplayFor(model => model.DateCreated)</span>
+                                </div>
+
+                                @if (!string.IsNullOrEmpty(Model.Description))
+                                {
+                                    <div class="greed-info-description">
+                                        <span class="greed-info-label">Description:</span>
+                                        <p class="greed-description-text">@Html.DisplayFor(model => model.Description)</p>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete" class="text-center mt-4">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="btn-group" role="group">
+                            <input type="submit" value="🗑️ Yes, Delete This Card" class="btn greed-btn-danger btn-lg" />
+                            <a asp-action="Details" asp-route-id="@Model.Id" class="btn greed-btn-cancel btn-lg">Cancel</a>
+                            <a asp-action="Index" class="btn greed-btn-back btn-lg">Back to Collection</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .greed-delete-bg {
+        background: linear-gradient(135deg, #4a1a1a 0%, #2c1010 100%);
+        min-height: 100vh;
+        padding: 40px 0;
+    }
+
+    .greed-delete-card {
+        background: rgba(248, 249, 250, 0.95);
+        border: 3px solid #dc3545;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(220, 53, 69, 0.3);
+    }
+
+    .greed-delete-header {
+        background: linear-gradient(45deg, #dc3545, #c82333);
+        color: white;
+        border-radius: 17px 17px 0 0;
+        font-weight: bold;
+    }
+
+    .greed-warning {
+        border: 2px solid #dc3545;
+        background: rgba(220, 53, 69, 0.1);
+        border-radius: 15px;
+    }
+
+    .greed-delete-image {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 15px;
+        border: 3px solid #dc3545;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .greed-delete-placeholder {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(45deg, #e9ecef 0%, #dee2e6 100%);
+        border-radius: 15px;
+        border: 3px solid #dc3545;
+    }
+
+    .greed-card-info {
+        padding: 20px;
+        background: rgba(220, 53, 69, 0.05);
+        border-radius: 15px;
+        height: 100%;
+    }
+
+    .greed-info-title {
+        color: #dc3545;
+        border-bottom: 2px solid #dc3545;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    .greed-info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .greed-info-label {
+        font-weight: bold;
+        color: #495057;
+    }
+
+    .greed-info-value {
+        color: #2c5530;
+        font-weight: 500;
+    }
+
+    .greed-info-badge {
+        font-size: 0.9rem;
+        padding: 5px 12px;
+    }
+
+    .greed-info-description {
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 2px solid #dee2e6;
+    }
+
+    .greed-description-text {
+        color: #495057;
+        font-style: italic;
+        background: rgba(220, 53, 69, 0.1);
+        padding: 10px;
+        border-radius: 8px;
+        border-left: 3px solid #dc3545;
+        margin-top: 8px;
+    }
+
+    .greed-btn-danger {
+        background: linear-gradient(45deg, #dc3545, #c82333);
+        color: white;
+        font-weight: bold;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 25px;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+    }
+
+        .greed-btn-danger:hover {
+            background: linear-gradient(45deg, #c82333, #a71e2a);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+
+    .greed-btn-cancel {
+        background: linear-gradient(45deg, #6c757d, #5a6268);
+        color: white;
+        font-weight: bold;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 25px;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+    }
+
+        .greed-btn-cancel:hover {
+            background: linear-gradient(45deg, #5a6268, #495057);
+            transform: translateY(-2px);
+        }
+
+    .greed-btn-back {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        color: white;
+        font-weight: bold;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 25px;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+    }
+
+        .greed-btn-back:hover {
+            background: linear-gradient(45deg, #20c997, #17a2b8);
+            transform: translateY(-2px);
+        }
+</style>

@@ -1,0 +1,167 @@
+﻿@{
+    ViewData["Title"] = "Welcome to Greed Island";
+}
+
+<div class="greed-home-bg">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="greed-hero-section text-center">
+                    <h1 class="greed-hero-title">🎴 Welcome to Greed Island 🎴</h1>
+                    <h2 class="greed-hero-subtitle">Hunter x Hunter Card Collection System</h2>
+                    <p class="greed-hero-description">
+                        Collect, manage, and organize your favorite Hunter x Hunter cards in this
+                        Greed Island themed web application. Create your ultimate card collection!
+                    </p>
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <div class="greed-action-buttons">
+                            <a asp-controller="Cards" asp-action="Index" class="btn greed-btn-primary btn-lg me-3">
+                                <i class="fas fa-layer-group"></i> View My Collection
+                            </a>
+                            <a asp-controller="Cards" asp-action="Create" class="btn greed-btn-secondary btn-lg">
+                                <i class="fas fa-plus"></i> Add New Card
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="greed-action-buttons">
+                            <a asp-area="Identity" asp-page="/Account/Register" class="btn greed-btn-primary btn-lg me-3">
+                                <i class="fas fa-user-plus"></i> Get Started
+                            </a>
+                            <a asp-area="Identity" asp-page="/Account/Login" class="btn greed-btn-secondary btn-lg">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="greed-feature-card">
+                            <div class="greed-feature-icon">
+                                <i class="fas fa-magic fa-3x"></i>
+                            </div>
+                            <h3>Greed Island Theme</h3>
+                            <p>Experience the magical world of Greed Island with authentic styling and theming.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .greed-home-bg {
+        background: linear-gradient(135deg, #2c5530 0%, #1a3a1e 100%);
+        min-height: 100vh;
+        padding: 60px 0;
+    }
+
+    .greed-hero-section {
+        background: rgba(248, 249, 250, 0.95);
+        border: 4px solid #ffd700;
+        border-radius: 25px;
+        padding: 60px 40px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        margin-bottom: 50px;
+    }
+
+    .greed-hero-title {
+        color: #2c5530;
+        font-size: 3.5rem;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    .greed-hero-subtitle {
+        color: #1a3a1e;
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        font-style: italic;
+    }
+
+    .greed-hero-description {
+        color: #495057;
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin-bottom: 40px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .greed-action-buttons {
+        margin-bottom: 20px;
+    }
+
+    .greed-btn-primary {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        border: none;
+        border-radius: 25px;
+        color: white;
+        font-weight: bold;
+        padding: 15px 30px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+        .greed-btn-primary:hover {
+            background: linear-gradient(45deg, #20c997, #17a2b8);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(40, 167, 69, 0.4);
+        }
+
+    .greed-btn-secondary {
+        background: linear-gradient(45deg, #ffc107, #ffb300);
+        border: none;
+        border-radius: 25px;
+        color: #2c5530;
+        font-weight: bold;
+        padding: 15px 30px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+        .greed-btn-secondary:hover {
+            background: linear-gradient(45deg, #ffb300, #ff8f00);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(255, 193, 7, 0.4);
+        }
+
+    .greed-feature-card {
+        background: rgba(248, 249, 250, 0.95);
+        border: 2px solid #ffd700;
+        border-radius: 20px;
+        padding: 40px 30px;
+        text-align: center;
+        height: 100%;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+        .greed-feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(255, 215, 0, 0.3);
+        }
+
+    .greed-feature-icon {
+        color: #ffd700;
+        margin-bottom: 20px;
+    }
+
+    .greed-feature-card h3 {
+        color: #2c5530;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .greed-feature-card p {
+        color: #495057;
+        line-height: 1.6;
+    }
+</style>
